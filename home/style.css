@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b1725;
+    color: white;
+}
+
+/* NAVIGATION BAR */
+nav {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 10;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: cyan;
+}
+
+/* HOME SECTION */
+.home {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+
+    /* Replace technology.jpg with your own photo */
+    background:
+        linear-gradient(
+            rgba(5, 15, 30, 0.75),
+            rgba(5, 15, 30, 0.85)
+        ),
+        url('technology.jpg');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.content {
+    max-width: 750px;
+}
+
+/* MAIN TITLE */
+.content h1 {
+    font-size: 48px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.content h1 span {
+    color: cyan;
+}
+
+/* DESCRIPTION */
+.content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #dddddd;
+    margin-bottom: 30px;
+}
+
+/* EXPLORE BUTTON */
+.explore-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: cyan;
+    color: #071522;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* COURSE OPTIONS (hidden at first) */
+.courses {
+    display: none;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+/* Shows when the link to #courses is clicked */
+.courses:target {
+    display: flex;
+}
+
+.course-box {
+    width: 180px;
+    padding: 30px 20px;
+    border: 1px solid cyan;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.course-box h2 {
+    color: cyan;
+    font-size: 28px;
+}
+
+.course-box:hover {
+    background: cyan;
+    transform: translateY(-5px);
+}
+
+.course-box:hover h2 {
+    color: #071522;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+    nav {
+        justify-content: center;
+        padding: 25px 10px;
+    }
+
+    nav ul {
+        gap: 22px;
+    }
+
+    .content h1 {
+        font-size: 34px;
+    }
+
+    .content p {
+        font-size: 15px;
+    }
+}

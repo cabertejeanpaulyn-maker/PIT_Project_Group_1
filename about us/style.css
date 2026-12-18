@@ -5,79 +5,105 @@
     font-family: Arial, sans-serif;
 }
 
-body {
-    background: white;
-    color: #14213d;
+html {
+    scroll-behavior: smooth;
 }
 
+body {
+    background: #0b1725;
+    color: white;
+}
+
+/* NAVIGATION BAR */
 nav {
+    width: 100%;
     padding: 25px 8%;
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 10;
 }
 
 nav ul {
     display: flex;
     list-style: none;
-    gap: 15px;
+    gap: 35px;
 }
 
-nav a {
-    display: inline-block;
-    padding: 10px 20px;
-    color: #14213d;
-    background: #ffd23f;
-    border: 3px solid #14213d;
-    border-radius: 30px;
-    font-weight: bold;
+nav ul li a {
     text-decoration: none;
-}
-
-nav a:hover {
-    background: #ff6fb5;
-}
-
-.home {
-    text-align: center;
-    padding: 30px 20px 60px;
-}
-
-.content h1 {
-    font-size: 48px;
-    margin-bottom: 15px;
-}
-
-.content h1 span {
-    color: #7b4dff;
-}
-
-.content > p {
-    font-size: 17px;
-    margin-bottom: 35px;
-}
-
-.members {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 30px;
-}
-
-.member-box {
-    width: 280px;
-    padding: 30px 20px;
-    background: #4cc9f0;
-    border: 4px solid #14213d;
-    border-radius: 30px;
-    box-shadow: 8px 8px 0 #14213d;
+    color: white;
+    font-size: 15px;
     transition: 0.3s;
 }
 
-.member-box:nth-child(2) { background: #80ed99; }
-.member-box:nth-child(3) { background: #ff9f45; }
+nav ul li a:hover {
+    color: cyan;
+}
 
-.member-box:hover {
-    transform: translateY(-6px);
+/* HOME SECTION */
+.home {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+
+    /* Replace technology.jpg with your own photo */
+    background:
+        linear-gradient(
+            rgba(5, 15, 30, 0.75),
+            rgba(5, 15, 30, 0.85)
+        ),
+        url('technology.jpg');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.content {
+    max-width: 850px;
+}
+
+/* MAIN TITLE */
+.content h1 {
+    font-size: 48px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.content h1 span {
+    color: cyan;
+}
+
+/* DESCRIPTION (only the intro line, not the card text) */
+.content > p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #dddddd;
+    margin-bottom: 35px;
+}
+
+/* MEMBER CARDS */
+.members {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.member-box {
+    width: 260px;
+    padding: 30px 20px;
+    border: 1px solid cyan;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    transition: 0.3s;
 }
 
 .member-box img {
@@ -85,16 +111,51 @@ nav a:hover {
     height: 150px;
     object-fit: cover;
     border-radius: 50%;
-    border: 4px solid #14213d;
-    background: white;
+    border: 3px solid cyan;
     margin-bottom: 15px;
 }
 
 .member-box h2 {
+    color: cyan;
     font-size: 22px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .member-box p {
+    font-size: 15px;
     line-height: 1.8;
+}
+
+.member-box:hover {
+    background: cyan;
+    transform: translateY(-5px);
+}
+
+.member-box:hover h2,
+.member-box:hover p {
+    color: #071522;
+}
+
+.member-box:hover img {
+    border-color: #071522;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+    nav {
+        justify-content: center;
+        padding: 25px 10px;
+    }
+
+    nav ul {
+        gap: 22px;
+    }
+
+    .content h1 {
+        font-size: 34px;
+    }
+
+    .content > p {
+        font-size: 15px;
+    }
 }
