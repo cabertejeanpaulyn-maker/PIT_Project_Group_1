@@ -77,7 +77,46 @@ int main() {
     </div>
     <div class="Screenshot">
         <p><strong>Screenshot</strong></p>
-        <img src="/image/renzel.png">
+        <img src="renzel.png">
+    </div>
+    <div class="problem">
+        <h2>Luisabel M. Daulong </h2>
+        <p><strong>Problem: </strong> A teacher records the attendance scores of 10 students. Create a program that analyzes the scores and counts how many students obtained 90 or above.</p>
+    </div>
+    <div>
+        <h3>C Source Code</h3>
+        <p>#include <stdio.h>
+
+int main() {
+    // Variable and array declarations
+    int scores[10];
+    int count = 0;
+    int i;
+
+    printf("Enter the attendance scores for 10 students (0-100):\n");
+
+    // Loop to input scores into the array
+    for (i = 0; i < 10; i++) {
+        printf("Student %d: ", i + 1);
+        scanf("%d", &scores[i]);
+    }
+
+    // Loop to analyze scores using a conditional statement
+    for (i = 0; i < 10; i++) {
+        if (scores[i] >= 90) {
+            count++; // Computation: increment counter if condition is met
+        }
+    }
+
+    // Display the final result
+    printf("\nTotal students with an attendance score of 90 or above: %d\n", count);
+
+    return 0;
+}  </p>
+    </div>      
+    <div class="Screenshot">
+        <p><strong>Screenshot</strong></p>
+        <img src="Luisabel.png">
     </div>
 </body>
 
