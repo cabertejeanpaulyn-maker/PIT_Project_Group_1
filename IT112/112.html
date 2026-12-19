@@ -1,16 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IT112</title>
 </head>
 <link rel="stylesheet" href="/IT112/style.css">
+
 <body>
     <h1>IT112 Individual Code C</h1>
-    <h2>Renzel P. Andam</h2>
-    <p><strong>Problem: </strong> teacher records the examination scores of 10 students. Create a program that analyzes the scores and counts how many students obtained a score of 75 or above.</p>
-    <p><strong>Screenshot</strong></p>
-    <img src="/image/renzel.png">
+    <div class="problem">
+        <h2>Renzel P. Andam</h2>
+        <p><strong>Problem: </strong> teacher records the examination scores of 10 students. Create a program that
+            analyzes the scores and counts how many students obtained a score of 75 or above.</p>
+    </div>
+    <div>
+        <h3>C Source Code</h3>
+        <p>#include <stdio.h>
+
+int main() {
+    int scores[10];
+    int i;
+    int total = 0;
+    int highest, lowest;
+    int count = 0;
+    int target = 75;
+    float average;
+
+
+    printf("Enter the examination scores of 10 students:\n");
+    for (i = 0; i < 10; i++) {
+        printf("Student %d: ", i + 1);
+        scanf("%d", &scores[i]);
+    }
+
+
+    highest = scores[0];
+    lowest = scores[0];
+
+
+    for (i = 0; i < 10; i++) {
+        total = total + scores[i];
+
+        if (scores[i] > highest) {
+            highest = scores[i];
+        }
+
+        if (scores[i] < lowest) {
+            lowest = scores[i];
+        }
+
+        if (scores[i] >= target) {
+            count++;
+        }
+    }
+
+    average = (float)total / 10;
+
+
+    printf("\n===== EXAMINATION SCORE ANALYSIS =====\n");
+    printf("Scores entered: ");
+    for (i = 0; i < 10; i++) {
+        printf("%d ", scores[i]);
+    }
+    printf("\n");
+
+    printf("Total score: %d\n", total);
+    printf("Average score: %.2f\n", average);
+    printf("Highest score: %d\n", highest);
+    printf("Lowest score: %d\n", lowest);
+    printf("Students with score of %d or above: %d\n", target, count);
+
+    return 0;
+}</p>
+    </div>
+    <div class="Screenshot">
+        <p><strong>Screenshot</strong></p>
+        <img src="/image/renzel.png">
+    </div>
 </body>
+
 </html>
